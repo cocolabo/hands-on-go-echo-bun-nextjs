@@ -10,5 +10,19 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
 
+  api:
+    platform: linux/amd64
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+      args:
+        TARGET: cmd/api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      DB_DSN: postgres://app:app@db:5432/app?sslmode=disable
+
 volumes:
   pgdata:
